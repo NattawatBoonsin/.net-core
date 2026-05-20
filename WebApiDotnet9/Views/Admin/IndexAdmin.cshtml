@@ -1,0 +1,59 @@
+﻿@using WebApiDotnet9.Entity;
+@model Prices;
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Admin Page";
+}
+<h2 class="text-center mb-3">เเก้ไข/เพิ่ม ราคาหมูย่าง</h2>
+<div class="customer-container">
+    <form asp-action="IndexAdmin" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="customer-box">
+            <div class="mb-3">
+                <label asp-for="PricePig" class="form-label"></label>
+                <div class="input-group">
+                    <input asp-for="PricePig" class="form-control" />
+                    <span class="input-group-text">บาท</span>
+                </div>
+                <span asp-validation-for="PricePig" class="text-danger"></span>
+            </div>
+            <label class="mb-3">ราคาหมู</label>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="MinWeight" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="MinWeight" class="form-control" />
+                        <span class="input-group-text">กิโลกรัม</span>
+                    </div>
+                    <span asp-validation-for="MinWeight" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MaxWeight" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="MaxWeight" class="form-control" />
+                        <span class="input-group-text">กิโลกรัม</span>
+                    </div>
+                    <span asp-validation-for="MaxWeight" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="mb-3 col-md-6">
+                <label asp-for="SizePrice" class="form-label"></label>
+                <select asp-for="SizePrice" class="form-select" asp-items="Html.GetEnumSelectList<Prices.SizePriceType>()"></select>
+                <span asp-validation-for="SizePrice" class="text-danger"></span>
+            </div>
+            <div class="mb-3 text-end">
+                <button type="submit" class="btn btn-success">ยืนยัน</button>
+                <a asp-controller="Admin" asp-action="IndexAdmin" class="btn btn-danger ms-2">ยกเลิก</a>
+            </div>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+}

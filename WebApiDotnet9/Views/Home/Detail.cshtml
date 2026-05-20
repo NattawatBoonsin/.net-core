@@ -1,0 +1,39 @@
+﻿@using WebApiDotnet9.Entity;
+@model Customers
+
+@{
+    ViewData["Title"] = "Detail Page";
+}
+<h2 class="text-center mb-3">รายละเอียดข้อมูลลูกค้า</h2>
+<div class="customer-container">
+      <div class="customer-box">
+        <p>ชื่อ : @Model.Name</p>
+        <p>เบอร์โทรศัพท์ : @Model.PhoneNumber </p>
+        <p>ที่อยู่ : @Model.Address </p>
+        <p>วันที่รับสินค้า : @Model.OrderDate.ToString("dd/MM/yyyy") </p>
+        <p>เงินค่ามัดจำ : @Model.Deposit.ToString("N0") บาท</p>
+        <p>วิธีรับ :  @Html.Display("Delivery") </p>
+        <p>รายละเอียด : @Model.Detail </p>
+        <p>ไซส์ : @Model.Size </p>
+        <p>การเลือกหมู : @Html.Display("Type") </p>
+        <p>น้ำหนักประมาณ: @(ViewBag.MinWeight ?? "ไม่มีข้อมูล") - @(ViewBag.MaxWeight ?? "ไม่มีข้อมูล") กิโลกรัม</p>
+        <p>ราคาประมาณ : @((ViewBag.MinWeight * ViewBag.Pig).ToString("N0")) - @((ViewBag.MaxWeight * ViewBag.Pig).ToString("N0")) บาท</p>
+        <p>ราคาเมื่อหักค่ามัดจำ : @(((ViewBag.MinWeight * ViewBag.Pig) - Model.Deposit).ToString("N0")) - @(((ViewBag.MaxWeight * ViewBag.Pig) - Model.Deposit).ToString("N0")) บาท</p>
+           <a class="btn btn-warning"
+           asp-controller="Home"
+           asp-action="Edit"
+           asp-route-id="@Model.CustomerId">เเก้ไข</a>
+           <a class="btn btn-danger"
+           asp-controller="Home"
+           asp-action="Delete"
+           asp-route-id="@Model.CustomerId">ลบ</a>
+        <a class="btn btn-primary"
+           asp-controller="Home"
+           asp-action="Privacy">ย้อนหลับ</a>
+      </div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+}

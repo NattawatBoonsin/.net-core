@@ -1,0 +1,34 @@
+﻿@using WebApiDotnet9.Entity;
+@model IEnumerable<WebApiDotnet9.Entity.Prices>;
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@{
+    ViewData["Title"] = "ResultAdmin Page";
+}
+<h2 class="text-center mb-3">ราคาหมูย่าง</h2>
+<div class="customer-container">
+    @foreach (var price in Model) 
+    {
+        <div class="customer-box">
+            <p>ราคาหมูย่าง : @((price.PricePig * @price.MinWeight).ToString("N0")) - @((price.PricePig* @price.MaxWeight).ToString("N0")) บาท</p>
+            <p>น้ำหนัก : @price.MinWeight - @price.MaxWeight กิโลกรัม</p>
+            <p>ไซส์ : @price.SizePrice </p>
+            <a class="btn btn-warning"
+               asp-controller="Admin"
+               asp-action="Edit"
+               asp-route-id="@price.PriceId">เเก้ไข</a>
+            <a class="btn btn-danger"
+               asp-controller="Admin"
+               asp-action="Delete"
+               asp-route-id="@price.PriceId">ลบ</a>
+        </div>
+    }
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+}

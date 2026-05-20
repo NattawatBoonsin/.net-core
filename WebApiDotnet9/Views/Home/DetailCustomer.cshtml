@@ -1,0 +1,103 @@
+﻿@using Azure.Core
+@using WebApiDotnet9.Entity;
+@model IEnumerable<WebApiDotnet9.Entity.Customers>;
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<form asp-action="Privacy" method="get" class="mb-3">
+    <div class="row mb-3">
+        <div class="col">
+            <input type="date"
+                   id="startDate"
+                   name="startDate"
+                   class="form-control"
+                   value="@Context.Request.Query["startDateTime"]" />
+        </div>
+        <div class="col">
+            <select name="sizeselect"
+                    class="form-control"
+                    value="@Context.Request.Query["sizeselect"]">
+                <option value="">-- เลือกไซส์ --</option>
+                <option value="0">S</option>
+                <option value="1">M</option>
+                <option value="2">L</option>
+            </select>
+        </div>
+
+        <div class="col ">
+            <div class="d-flex">
+                <input type="text"
+                       name="searchString"
+                       class="form-control me-2"
+                       placeholder="ค้นหาชื่อลูกค้า..."
+                       value="@Context.Request.Query["searchString"]" />
+                <button type="submit" class="btn btn-primary">ค้นหา</button>
+                <a asp-controller="Home" asp-action="Privacy" class="btn btn-warning ms-2">กลับ</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-3">รายชื่อลูกค้า</h2>
+    <table class="table table-bordered table-hover">
+        <thead class="table-info">
+            <tr>
+                <th>ชื่อ</th>
+                <th>เบอร์โทรศัพท์</th>
+                <th>ไซส์</th>
+                <th>วันที่รับสินค้า</th>
+                <th>การจัดการ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var Customer in Model)
+            {
+                <tr>
+                    <td>@Customer.Name</td>
+                    <td>@Customer.PhoneNumber</td>
+                    <td>@Customer.Size</td>
+                    <td>
+                        @{
+                            var time = (Customer.OrderDate - DateTime.Today).TotalDays;
+
+                            string color;
+                            if (time <= 3)
+                            {
+                                color = "text-danger";
+                            }
+                            else if (time <= 7)
+                            {
+                                color = "text-warning";
+                            }
+                            else
+                            {
+                                color = "text-success";
+                            }
+                            <span class="@color">@Customer.OrderDate.ToString("dd/MM/yyyy")</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-primary btn-sm"
+                           asp-controller="Home"
+                           asp-action="Detail"
+                           asp-route-id="@Customer.CustomerId">
+                            ดูรายละเอียด
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+}

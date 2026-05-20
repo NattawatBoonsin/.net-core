@@ -1,0 +1,96 @@
+﻿@using System.ComponentModel.DataAnnotations
+@using System.Reflection
+@using WebApiDotnet9.Entity;
+@model Customers;
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+<h2 class="text-center mb-3">กรอกข้อมูลลูกค้า</h2>
+<div class="customer-container">
+         <form asp-action="Index" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="customer-box">
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label"></label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+            </div>
+            <div class="customer-box">
+                <div class="mb-3">
+                    <label asp-for="OrderDate" class="form-label"></label>
+                    <input asp-for="OrderDate" class="form-control" />
+                    <span asp-validation-for="OrderDate" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Deposit" class="form-label"></label>
+                    <div class="input-group">
+                    <input asp-for="Deposit" class="form-control" />
+                    <span class="input-group-text">บาท</span>
+                    </div>
+                    <span asp-validation-for="Deposit" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Delivery" class="form-label"></label>
+                    <select asp-for="Delivery" class="form-select" asp-items="Html.GetEnumSelectList<Customers.DeliveryType>()"></select>
+                    <span asp-validation-for="Delivery" class="text-danger"></span>
+                </div>
+                <div class="mb-3"> 
+                    <label asp-for="Detail" class="form-label"></label> 
+                    <textarea asp-for="Detail" class="form-control"></textarea> 
+                    <span asp-validation-for="Detail" class="text-danger"></span> 
+                </div>
+            </div>
+            <div class="customer-box">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Size" class="form-label mb-3"></label>
+                    @foreach (var size in Enum.GetValues(typeof(Customers.SizeType)).Cast<Customers.SizeType>())
+                    {
+                        var name = size.GetType()
+                                        .GetMember(size.ToString())
+                                        .First()
+                                        .GetCustomAttribute<DisplayAttribute>()?.Name ?? size.ToString();
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" asp-for="Size" value="@size" id="Size_@size" />
+                            <label class="form-check-label" for="Size_@size">@name</label>
+                        </div>
+                    }
+                    <span asp-validation-for="Size" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="mb-3">น้ำหนัก</label><br>
+                    <label class="mb-3">13.5 - 15.0</label><br>
+                    <label class="mb-3">15 .1 – 17.0</label><br>
+                    <label class="mb-3">17.1 - 20.0</label>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Type" class="form-label"></label>
+                <select asp-for="Type" class="form-select" asp-items="Html.GetEnumSelectList<Customers.TypeType>()"></select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+            <div class="mb-3 text-end">
+                <button type="submit" class="btn btn-success">ยืนยัน</button>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-danger ms-2">ยกเลิก</a>
+            </div>
+            </div>
+         </form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial.cshtml");
+    }
+}
